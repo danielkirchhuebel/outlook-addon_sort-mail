@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0" xsi:type="MailApp">
+  <Id>6f0f4e0a-3c58-4b7e-9d53-2a4f6c1be7d1</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Mail einordnen</ProviderName>
+  <DefaultLocale>de-DE</DefaultLocale>
+  <DisplayName DefaultValue="Mail einordnen"/>
+  <Description DefaultValue="Merkt sich an der Mail, wie sie einzuordnen ist und warum."/>
+  <IconUrl DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/icon-128.png"/>
+  <SupportUrl DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/taskpane.html"/>
+  <Hosts><Host Name="Mailbox"/></Hosts>
+  <Requirements><Sets><Set Name="Mailbox" MinVersion="1.8"/></Sets></Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings><SourceLocation DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/taskpane.html"/><RequestedHeight>450</RequestedHeight></DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteMailbox</Permissions>
+  <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements><bt:Sets DefaultMinVersion="1.8"><bt:Set Name="Mailbox"/></bt:Sets></Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <DesktopFormFactor>
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="lernenGroup">
+                  <Label resid="name"/>
+                  <Control xsi:type="Button" id="lernenButton">
+                    <Label resid="name"/>
+                    <Supertip><Title resid="name"/><Description resid="tip"/></Supertip>
+                    <Icon><bt:Image size="16" resid="i16"/><bt:Image size="32" resid="i32"/><bt:Image size="80" resid="i80"/></Icon>
+                    <Action xsi:type="ShowTaskpane"><SourceLocation resid="pane"/><SupportsPinning>true</SupportsPinning></Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="i16" DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/icon-16.png"/>
+          <bt:Image id="i32" DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/icon-32.png"/>
+          <bt:Image id="i80" DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls><bt:Url id="pane" DefaultValue="https://danielkirchhuebel.github.io/outlook-addon_sort-mail/taskpane.html"/></bt:Urls>
+        <bt:ShortStrings><bt:String id="name" DefaultValue="Mail einordnen"/></bt:ShortStrings>
+        <bt:LongStrings><bt:String id="tip" DefaultValue="Einordnung und Grund an der Mail merken."/></bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

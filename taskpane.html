@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail einordnen</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="taskpane.js" defer></script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1f2328;--mut:#5c6670;--line:#cfd6dd;--acc:#0f5f8c;--accfg:#fff;--ok:#1a6b3c;--err:#a4262c}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1f1f;--fg:#f0f0f0;--mut:#b0b7be;--line:#4b5259;--acc:#7cc4ec;--accfg:#10232e;--ok:#7fd6a0;--err:#ff9a9e}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",sans-serif}
+#subject{font-weight:600;overflow-wrap:anywhere}
+#current{color:var(--mut);margin:4px 0 16px}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend,label.t{display:block;padding:0;margin-bottom:6px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.row label{position:relative;cursor:pointer}
+.row input{position:absolute;opacity:0}
+.row span,.chip{display:block;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:transparent;color:inherit;font:inherit}
+.chip{cursor:pointer}
+.row input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.row input:focus-visible+span,button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+textarea{width:100%;min-height:68px;margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit;resize:vertical}
+#save{width:100%;padding:10px;border:0;border-radius:6px;background:var(--acc);color:var(--accfg);font:inherit;font-weight:600;cursor:pointer}
+#save:disabled{opacity:.5;cursor:default}
+#status{min-height:1.5em;margin-top:10px}
+#status.ok{color:var(--ok)}#status.err{color:var(--err)}
+</style>
+</head>
+<body>
+<div id="subject">Keine Mail geöffnet</div>
+<div id="current"></div>
+<form id="form">
+  <fieldset><legend>Wohin gehört die Mail?</legend><div class="row">
+    <label><input type="radio" name="target" value="Important"><span>Important</span></label>
+    <label><input type="radio" name="target" value="To Be Read"><span>To Be Read</span></label>
+    <label><input type="radio" name="target" value="To be deleted"><span>To be deleted</span></label>
+  </div></fieldset>
+  <label class="t" for="why">Warum?</label>
+  <textarea id="why" maxlength="180" placeholder="Kurz in deinen Worten, optional"></textarea>
+  <fieldset><div class="row" id="chips">
+    <button type="button" class="chip">Antwort auf meine Frage</button>
+    <button type="button" class="chip">Aufgabe für mich</button>
+    <button type="button" class="chip">Nur Info</button>
+    <button type="button" class="chip">Später nicht mehr nötig</button>
+  </div></fieldset>
+  <fieldset><legend>Gilt für</legend><div class="row">
+    <label><input type="radio" name="scope" value="diese Art" checked><span>Diese Art Mail</span></label>
+    <label><input type="radio" name="scope" value="Absender"><span>Alles vom Absender</span></label>
+    <label><input type="radio" name="scope" value="Einzelfall"><span>Nur diese Mail</span></label>
+  </div></fieldset>
+  <button id="save" type="submit" disabled>Merken</button>
+  <div id="status" role="status"></div>
+</form>
+</body>
+</html>
